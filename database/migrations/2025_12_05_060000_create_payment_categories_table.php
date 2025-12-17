@@ -8,10 +8,13 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // PERHATIKAN: Ini harus Schema::create, bukan Schema::table
         Schema::create('payment_categories', function (Blueprint $table) {
             $table->id();
-            $table->string('name'); // Sesuaikan kolom yang kamu butuhkan
+            $table->string('name');
+
+            // --- INI YANG WAJIB DITAMBAHKAN ---
+            $table->bigInteger('price'); // Kolom untuk menyimpan harga (misal: 100000)
+
             $table->timestamps();
         });
     }
